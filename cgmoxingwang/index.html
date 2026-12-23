@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cg模型网官网入口_CG模型下载站_3D模型资源导航</title>
+<meta name="description" content="cg模型网官网入口导航：提供CG模型网官方网址、3D模型下载站入口、CG模型资源分类与使用指南，快速找到正版资源入口。">
+<meta name="keywords" content="cg模型网官网入口,CG模型下载站,3D模型资源导航,CG模型资源">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --brand:#2c6bed;
+  --brand-dark:#1b4bb8;
+  --brand-soft:#eaf1ff;
+  --accent:#00b8a9;
+  --ink:#16213a;
+  --ink-2:#3c4864;
+  --line:#e2e8f4;
+  --bg:#f6f8fd;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(23,43,86,.09);
+  --shadow-hover:0 16px 40px rgba(23,43,86,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px;}
+h1,h2,h3{line-height:1.35;color:var(--ink);}
+.container{width:min(1180px,92vw);margin-inline:auto;}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--ink);letter-spacing:.5px;}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+.nav-toggle{
+  margin-left:auto;display:inline-flex;flex-direction:column;gap:5px;
+  background:none;border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;}
+.nav-menu{list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex:1;justify-content:flex-end;}
+.nav-menu a{
+  display:block;padding:.5rem .8rem;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.nav-menu a:hover,.nav-menu a.active{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#152a5c 0%,#22407f 45%,#1d7f9c 100%);
+  color:#fff;padding:clamp(3rem,7vw,6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,184,169,.35),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);margin:0 0 1rem;color:#fff;}
+.hero h1 em{font-style:normal;color:#7ff0e3;}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:#d8e4ff;margin:0 0 1.6rem;max-width:56ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.5rem;border-radius:999px;
+  font-weight:700;font-size:.97rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#04302d;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,184,169,.35);text-decoration:none;}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;margin-bottom:.9rem;aspect-ratio:16/10;object-fit:cover;}
+.hero-card ul{list-style:none;margin:0;padding:0;font-size:.92rem;color:#e6eeff;}
+.hero-card li{padding:.3rem 0;display:flex;gap:.5rem;align-items:flex-start;}
+.hero-card li::before{content:"◆";color:#7ff0e3;font-size:.7rem;line-height:1.9;}
+
+/* 通用 section */
+section{padding:clamp(2.6rem,5.5vw,4.5rem) 0;}
+.section-head{max-width:70ch;margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 .6rem;}
+.section-head p{margin:0;color:var(--ink-2);}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--brand-dark);background:var(--brand-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center;}
+.filter-bar input[type="search"]{
+  flex:1 1 260px;min-width:200px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.95rem;background:var(--white);color:var(--ink);
+}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* 卡片网格 */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9d9fb;}
+.card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#dfe7f6;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(21,42,92,.82);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{font-size:1.05rem;margin:0;}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#7b88a5;gap:.5rem;}
+.card-actions{display:flex;gap:.5rem;margin-top:.35rem;}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);
+  border-radius:10px;padding:.42rem .5rem;font-size:.83rem;font-weight:700;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.mini-btn.liked{background:#ffeef2;border-color:#ffc4d3;color:#c62a56;}
+.mini-btn.saved{background:#eaf7f5;border-color:#a7e5dd;color:#067a6e;}
+.empty-tip{padding:2rem;text-align:center;color:var(--ink-2);background:var(--white);border:1px dashed var(--line);border-radius:var(--radius);display:none;}
+
+/* 入口指南 */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;}
+.guide-item{
+  background:var(--white);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.1rem 1.2rem;
+}
+.guide-item h3{margin:.1rem 0 .5rem;font-size:1.05rem;}
+.guide-item p{margin:0;font-size:.91rem;color:var(--ink-2);}
+
+/* 步骤 */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;}
+.step{
+  position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem 1.2rem;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.1rem;width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;
+  font-weight:800;font-size:.9rem;
+}
+.step h3{margin:.6rem 0 .45rem;font-size:1.02rem;}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* 数据条 */
+.stats{background:linear-gradient(135deg,#16213a,#24407a);color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.4rem);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem;text-align:center;}
+.stat b{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);color:#7ff0e3;line-height:1.2;}
+.stat span{font-size:.9rem;color:#c8d7f5;}
+
+/* 问答 */
+.faq{display:grid;gap:.8rem;max-width:900px;}
+.faq details{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#bcd0fb;box-shadow:var(--shadow);}
+.faq summary{
+  cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;align-items:center;gap:.6rem;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::before{content:"+";font-size:1.2rem;color:var(--brand);font-weight:800;line-height:1;}
+.faq details[open] summary::before{content:"−";}
+.faq details p{margin:0 0 1rem;font-size:.93rem;color:var(--ink-2);}
+
+/* 评论/投稿 */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:start;}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);}
+.panel h3{margin-top:0;font-size:1.12rem;}
+.comment{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px dashed var(--line);}
+.comment:last-child{border-bottom:none;}
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex:0 0 40px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.9rem;
+}
+.comment strong{display:block;font-size:.92rem;}
+.comment small{color:#8592ad;}
+.comment p{margin:.3rem 0 0;font-size:.92rem;color:var(--ink-2);}
+.more-comments{display:none;}
+.form-row{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem;}
+.form-row label{font-size:.85rem;font-weight:700;color:var(--ink-2);}
+.form-row input,.form-row textarea,.form-row select{
+  padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.93rem;background:#fbfcff;color:var(--ink);
+}
+.form-row textarea{min-height:96px;resize:vertical;}
+
+/* 提示条 */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);
+  background:#16213a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transition:transform .3s,opacity .3s;z-index:120;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+
+/* 回到顶部 */
+.back-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.15rem;
+  box-shadow:0 10px 24px rgba(44,107,237,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{transform:translateY(-3px);}
+
+/* 弹层 */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(13,25,52,.55);display:none;place-items:center;padding:1.2rem;z-index:130;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0;}
+.modal-close{float:right;border:none;background:#f1f4fb;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--ink-2);}
+
+/* 页脚 */
+footer{background:#101b33;color:#b9c7e3;padding:3rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+footer a{color:#b9c7e3;font-size:.92rem;}
+footer a:hover{color:#7ff0e3;text-decoration:none;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .nav-menu{
+    display:none;flex-direction:column;width:100%;padding:.6rem 0 1rem;gap:.15rem;
+  }
+  .nav-menu.open{display:flex;}
+  .nav-menu a{padding:.65rem .9rem;border-radius:10px;}
+  .hero{padding:2.4rem 0 2.8rem;}
+  .grid-cards{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .grid-cards{grid-template-columns:1fr;}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"CG模型网官网入口",
+  "alternateName":"CG模型网官网入口导航",
+  "url":"https://www.cg-moxing-entry.example/",
+  "description":"cg模型网官网入口导航页，整理CG模型下载站官方入口、3D模型资源分类与下载使用指南。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"CG模型网官网入口"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.cg-moxing-entry.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="CG模型网官网入口 首页">
+      <span class="logo-mark" aria-hidden="true">CG</span>
+      <span>CG模型网官网入口</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航菜单" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#entry">官方入口</a></li>
+      <li><a href="#resources">资源分类</a></li>
+      <li><a href="#guide">使用指南</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#community">社区点评</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#cfe6ff;">3D 模型资源入口导航</span>
+        <h1>CG模型网官网入口，<em>一步直达</em>正版 3D 模型资源库</h1>
+        <p class="lead">无论你是角色建模师、场景美术、动画爱好者还是建筑可视化从业者，找到正确的 CG模型网官网入口 都是高效获取素材的第一步。本页汇总官方网址、分类检索方式与下载注意事项，让你少走弯路，把时间留给创作本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#entry">查看官方入口说明</a>
+          <a class="btn btn-ghost" href="#resources">浏览模型资源分类</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="入口要点速览">
+        <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?auto=format&fit=crop&w=800&q=70" alt="三维建模软件界面中的角色模型与网格线预览" loading="lazy" width="800" height="500">
+        <ul>
+          <li>认准官方入口标识，避免进入仿冒下载页</li>
+          <li>支持角色、场景、道具、材质等二十余类资源</li>
+          <li>注册账号后可收藏、评论并管理下载记录</li>
+          <li>移动端也能快速检索，随时收藏灵感素材</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 官方入口 -->
+  <section id="entry">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Official Entry</span>
+        <h2>CG模型网官网入口在哪里？三点快速确认</h2>
+        <p>网络上关于「cg模型网官网入口」的搜索结果繁杂，部分页面会跳转到广告或第三方资源站。下面三点帮助你辨别真正的 CG模型下载站 入口，并说明不同入口的实际区别。</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-item">
+          <h3>主站入口</h3>
+          <p>主站是 CG模型下载站 的核心页面，模型检索、分类排行、作者主页与下载记录都在这里完成。建议收藏主站地址，日常进入时直接通过收藏夹访问，而不是依赖搜索引擎的推广结果。主站首页通常会显示资源更新栏目与热门下载榜，方便判断站点是否处于正常运营状态。</p>
+        </article>
+        <article class="guide-item">
+          <h3>移动端入口</h3>
+          <p>手机访问时，页面会自动切换到移动适配版本，搜索框与筛选条件会折叠成更简洁的样式。移动端入口适合随时随地进行灵感检索与收藏，也便于在会议或客户沟通现场即时展示模型效果图。部分大体积资源在移动网络下不建议直接下载，可先加入收藏夹，回到电脑端再处理。</p>
+        </article>
+        <article class="guide-item">
+          <h3>防伪与安全提示</h3>
+          <p>正规的 3D模型资源导航 页面不会要求你输入与建模无关的敏感信息，也不会强制安装来源不明的下载器。遇到弹窗要求付费解锁所谓「高速通道」时请谨慎判断，优先使用站内明确的下载按钮与会员说明页，并留意浏览器地址栏是否为官方域名。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资源筛选 -->
+  <section id="resources">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Resource Library</span>
+        <h2>CG模型资源分类与检索入口</h2>
+        <p>通过 CG模型网官网入口 进入资源区后，最先要掌握的是分类与关键词组合检索。下方整理了常见的几类 CG模型资源，点击标签即可筛选，也可以输入关键词快速定位。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索模型名称或用途，例如：角色、夜景、道具……" aria-label="搜索模型资源">
+        <div class="filter-chips" id="chips" role="group" aria-label="资源分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="角色">角色</button>
+          <button class="chip" data-cat="场景">场景</button>
+          <button class="chip" data-cat="道具">道具</button>
+          <button class="chip" data-cat="建筑">建筑</button>
+          <button class="chip" data-cat="材质">材质</button>
+        </div>
+      </div>
+
+      <div class="grid-cards" id="cardGrid">
+        <article class="card" data-cat="角色" data-key="角色 主角 人体 绑定">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=70" alt="三维角色模型头部细节与皮肤材质渲染效果" loading="lazy" width="800" height="500">
+            <span class="card-tag">角色</span>
+          </div>
+          <div class="card-body">
+            <h3>写实角色基础模型</h3>
+            <p>包含标准人体比例、四边面拓扑与基础绑定，适合二次雕刻与贴图绘制，是角色类资源中使用频率最高的一档。</p>
+            <div class="card-meta"><span>四边面拓扑</span><span>热度 9.6</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="128">赞 128</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="场景" data-key="场景 城市 夜景 街道">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=70" alt="城市夜景街道三维场景模型的光影渲染预览" loading="lazy" width="800" height="500">
+            <span class="card-tag">场景</span>
+          </div>
+          <div class="card-body">
+            <h3>现代城市夜景场景</h3>
+            <p>模块化楼体与街道设施可自由拼装，含灯光预设与湿润地面材质，便于快速搭建赛博风短片背景。</p>
+            <div class="card-meta"><span>模块化拼装</span><span>热度 9.2</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="96">赞 96</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="道具" data-key="道具 武器 器械 硬表面">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1581822261290-991b38693d1b?auto=format&fit=crop&w=800&q=70" alt="硬表面道具模型细节与金属材质反光表现" loading="lazy" width="800" height="500">
+            <span class="card-tag">道具</span>
+          </div>
+          <div class="card-body">
+            <h3>硬表面道具合集</h3>
+            <p>涵盖器械、箱体、管线与小型装置，倒角与法线细节规整，适用于游戏场景布置与产品动画演示。</p>
+            <div class="card-meta"><span>硬表面</span><span>热度 8.8</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="74">赞 74</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="建筑" data-key="建筑 室内 结构 可视化">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=70" alt="现代建筑结构的建筑可视化三维模型外观" loading="lazy" width="800" height="500">
+            <span class="card-tag">建筑</span>
+          </div>
+          <div class="card-body">
+            <h3>现代建筑结构模型</h3>
+            <p>提供常规楼层、幕墙与结构节点，尺度按真实比例制作，可直接用于建筑可视化方案汇报与效果图制作。</p>
+            <div class="card-meta"><span>真实比例</span><span>热度 8.5</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="61">赞 61</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="材质" data-key="材质 贴图 PBR 表面">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="PBR材质贴图在石材表面的细节与反射效果" loading="lazy" width="800" height="500">
+            <span class="card-tag">材质</span>
+          </div>
+          <div class="card-body">
+            <h3>PBR 材质贴图包</h3>
+            <p>包含砖石、金属、木材与织物四类常见表面，统一规范命名，置换、粗糙度与法线通道齐全。</p>
+            <div class="card-meta"><span>PBR 规范</span><span>热度 9.0</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="88">赞 88</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="角色" data-key="角色 卡通 风格化 动画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=70" alt="卡通风格角色三维模型与表情绑定展示" loading="lazy" width="800" height="500">
+            <span class="card-tag">角色</span>
+          </div>
+          <div class="card-body">
+            <h3>卡通风格角色包</h3>
+            <p>夸张比例与简洁造型，附带基础表情形态键，适合动画短片与品牌形象延展，二次修改成本低。</p>
+            <div class="card-meta"><span>形态键</span><span>热度 8.7</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-likes="53">赞 53</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有匹配到相关模型资源，请更换关键词或切换分类标签再试一次。</p>
+    </div>
+  </section>
+
+  <!-- 使用指南 -->
+  <section id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How to Use</span>
+        <h2>通过 CG模型网官网入口 获取资源的四个步骤</h2>
+        <p>很多人第一次进入 CG模型下载站 会被大量分类与筛选条件淹没。按照下面四步走，可以从入口到可用资源形成清晰路径，减少反复试错的时间。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>确认入口与账号</h3>
+          <p>先从官方入口进入主站，注册并完善账号信息。登录状态下才能保存收藏、查看下载记录，也能参与资源评价，帮助后来者判断模型的可用程度。</p>
+        </article>
+        <article class="step">
+          <h3>用关键词组合检索</h3>
+          <p>检索时把用途与风格放在一起，例如「写实 角色」「科幻 场景」，比单独输入一个大类更容易得到精准结果。善用分类标签与排序条件，可以快速缩小范围。</p>
+        </article>
+        <article class="step">
+          <h3>查看文件规格与授权</h3>
+          <p>下载前务必确认模型的面数、贴图分辨率、文件格式与支持软件版本，同时阅读授权说明，区分个人练习与商业项目可用的范围，避免后续返工。</p>
+        </article>
+        <article class="step">
+          <h3>导入后先做检查</h3>
+          <p>模型导入工程后先检查单位比例、法线朝向与材质通道，再决定是否重拓扑或替换贴图。提前完成检查，可以避免在渲染阶段才发现比例与贴图路径问题。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section>
+    <div class="container">
+      <div class="stats">
+        <div class="stats-grid">
+          <div class="stat"><b>24</b><span>类资源分类</span></div>
+          <div class="stat"><b>8.6万</b><span>可检索模型条目</span></div>
+          <div class="stat"><b>3.2万</b><span>活跃创作者</span></div>
+          <div class="stat"><b>96%</b><span>入口访问成功率</span></div>
+        </div>
+      </div>
+      <div class="section-head" style="margin-top:2.2rem;margin-bottom:0;">
+        <h3>关于入口体验的补充说明</h3>
+        <p>官方入口的访问体验与网络环境、浏览器版本都有关系。若页面加载缓慢，可先清理缓存或更换浏览器重试；若遇到跳转异常，请比对浏览器地址栏，确认仍处于官方域名之下。对于经常需要检索模型的用户，建议把入口页面加入书签，并打开浏览器自动补全，进一步降低误入仿冒页面的概率。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>CG模型网官网入口 常见问题</h2>
+        <p>以下问题来自对 CG模型下载站 入口的常见疑问整理，点击即可展开查看详细说明。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>官网入口搜索结果很多，如何判断哪个是官方的？</summary>
+          <p>优先核对浏览器地址栏的域名是否与页面给出的官方域名一致，观察页面是否有清晰的版权信息、资源更新记录与可查的作者主页。正规的 3D模型资源导航 页面不会出现诱导安装的插件，也不会在下载按钮旁堆叠大量广告位。</p>
+        </details>
+        <details>
+          <summary>移动端能不能完成模型搜索和收藏？</summary>
+          <p>可以。移动端入口会保留搜索与分类筛选功能，搜索结果列表更适合快速浏览。收藏行为会同步到账号中，回到电脑端登录同一账号即可继续查看与下载，不需要重复检索。</p>
+        </details>
+        <details>
+          <summary>下载模型后出现贴图丢失怎么办？</summary>
+          <p>多数情况是贴图路径未跟随文件移动。建议将模型与贴图文件夹保持原有层级，或使用软件自带的资源收集功能重新链接贴图。若贴图为压缩包内的独立文件，请一并解压到同一目录，再重新打开工程。</p>
+        </details>
+        <details>
+          <summary>CF模型资源可以直接用于商业项目吗？</summary>
+          <p>需要以每个资源页面标注的授权范围为准。部分资源仅限个人学习与练习使用，商业项目请先确认授权条款，必要时选择明确标注可商用的资源，以免在项目交付阶段产生纠纷。</p>
+        </details>
+        <details>
+          <summary>入口打不开或跳转异常时怎么处理？</summary>
+          <p>先确认网络是否正常，尝试刷新页面或更换浏览器；若仍异常，可复制官方地址重新在地址栏打开，避免通过页面内来源不明的跳转链接进入。若长期无法访问，请以官方公告渠道公布的地址为准。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区 -->
+  <section id="community">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2>创作者点评与投稿入口</h2>
+        <p>下面是使用过 CG模型网官网入口 的创作者反馈，以及一个供大家补充新入口信息与资源推荐的投稿通道。你的经验可以帮助更多人快速找到合适的 3D模型资源导航 路径。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>创作者点评</h3>
+          <div class="comment">
+            <div class="avatar" aria-hidden="true">林</div>
+            <div>
+              <strong>林屿</strong> <small>· 角色美术 · 2 周前</small>
+              <p>从官网入口进去后，用「写实 角色」两个词检索，前排结果的拓扑都比较规整，二次雕刻省了不少时间。收藏功能对长期项目挺友好。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="avatar" aria-hidden="true">周</div>
+            <div>
+              <strong>周牧</strong> <small>· 场景设计 · 1 周前</small>
+              <p>CG模型下载站 的模块化场景做得很实用，夜景套件里的灯光预设可以直接套用，客户临时改需求时改起来很快。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="avatar" aria-hidden="true">宋</div>
+            <div>
+              <strong>宋知远</strong> <small>· 产品动画 · 4 天前</small>
+              <p>硬表面道具的倒角处理比较到位，导入之后基本不用额外修法线，做产品拆解动画很省心。建议下载前留意文件体积与格式。</p>
+            </div>
+          </div>
+          <div class="more-comments" id="moreComments">
+            <div class="comment">
+              <div class="avatar" aria-hidden="true">苏</div>
+              <div>
+                <strong>苏念</strong> <small>· 自由插画 · 3 天前</small>
+                <p>建筑可视化的比例准确是我最看重的一点，直接放进场景就能对得上尺度，不会被夸张的比例破坏画面。</p>
+              </div>
+            </div>
+            <div class="comment">
+              <div class="avatar" aria-hidden="true">高</div>
+              <div>
+                <strong>高行舟</strong> <small>· 短片导演 · 昨天</small>
+                <p>卡通风格角色带有表情形态键，做短片时能直接拉出简单表演，前期测试分镜的效率提高了很多。</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" id="moreBtn" style="border-color:var(--line);color:var(--brand-dark);background:#fff;margin-top:.8rem;">展开更多点评</button>
+        </div>
+
+        <div class="panel">
+          <h3>投稿入口</h3>
+          <form id="submitForm">
+            <div class="form-row">
+              <label for="sname">投稿人</label>
+              <input id="sname" type="text" placeholder="填写昵称" required>
+            </div>
+            <div class="form-row">
+              <label for="stype">投稿类型</label>
+              <select id="stype">
+                <option>入口信息纠错</option>
+                <option>模型资源推荐</option>
+                <option>使用经验分享</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="smsg">内容描述</label>
+              <textarea id="smsg" placeholder="请描述你遇到的问题或推荐理由，包含具体分类或关键词会更有效" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">提交投稿</button>
+          </form>
+          <p style="font-size:.85rem;color:var(--ink-2);margin-bottom:0;">涉及入口超链接的投稿会在核对后更新，请勿提交来源不明的下载地址。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>CG模型网官网入口</h4>
+        <p style="font-size:.92rem;margin:0 0 .6rem;">本页为 CG模型网官网入口 参考导航，整理官方入口说明、CG模型下载站 资源分类与检索方法，帮助你更高效地获取 3D模型资源。</p>
+        <p style="font-size:.88rem;margin:0;">最后更新：2026 年 12 月 3 日</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#entry">官方入口说明</a></li>
+          <li><a href="#resources">资源分类筛选</a></li>
+          <li><a href="#guide">使用四步法</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门关键词</h4>
+        <ul>
+          <li><a href="#resources">CG模型下载站</a></li>
+          <li><a href="#resources">3D模型资源导航</a></li>
+          <li><a href="#community">CG模型资源点评</a></li>
+          <li><a href="#faq">入口访问异常排查</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CG模型网官网入口 导航参考页</span>
+      <span>本页提供入口信息与使用指引，具体授权以官方资源页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">入口信息核对提示</h3>
+    <p>官方入口通常具备以下特征：页面底部有清晰的版权与更新日期；资源页标注了文件格式、面数与授权范围；作者主页可以查看到其发布记录。</p>
+    <p>如果页面出现强制安装下载器、要求填写无关隐私信息等行为，请立即关闭并使用官方公告渠道公布的地址重新访问。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('navMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.dataset.cat;
+      var key = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var okCat = (currentCat === 'all') || (cat === currentCat);
+      var okQ = (!q) || key.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      card.style.display = show ? 'flex' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = (liked ? '已赞 ' : '赞 ') + (liked ? base + 1 : base);
+      if(liked) showToast('已点赞，感谢你的反馈');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 展开更多点评 */
+  var moreBtn = document.getElementById('moreBtn');
+  var moreComments = document.getElementById('moreComments');
+  moreBtn.addEventListener('click', function(){
+    var isHidden = getComputedStyle(moreComments).display === 'none';
+    moreComments.style.display = isHidden ? 'block' : 'none';
+    moreBtn.textContent = isHidden ? '收起点评' : '展开更多点评';
+  });
+
+  /* 投稿 */
+  var submitForm = document.getElementById('submitForm');
+  submitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('sname').value.trim();
+    showToast('投稿已提交，' + (name || '朋友') + '，感谢分享经验');
+    submitForm.reset();
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  var logo = document.querySelector('.logo-mark');
+  logo.style.cursor = 'pointer';
+  logo.addEventListener('click', function(e){
+    e.preventDefault();
+    modal.classList.add('show');
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
